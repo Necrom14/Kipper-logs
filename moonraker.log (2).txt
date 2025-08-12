@@ -1,0 +1,314 @@
+-------------------- Log Start | Tue Aug 12 11:04:49 2025 --------------------
+platform: Linux-6.12.25+rpt-rpi-v8-aarch64-with-glibc2.36
+data_path: /home/necrom/printer_data
+is_default_data_path: False
+config_file: /home/necrom/printer_data/config/moonraker.conf
+backup_config: /home/necrom/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: 3c63e5cd560341939d77d8261c3329b2
+unix_socket_path: /home/necrom/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.9.3-75-g0310d0b
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker.git
+modified_files: []
+unofficial_components: []
+log_file: /home/necrom/printer_data/logs/moonraker.log
+python_version: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+launch_args: /home/necrom/moonraker-env/bin/python /home/necrom/moonraker/moonraker/moonraker.py -d /home/necrom/printer_data
+msgspec_enabled: False
+uvloop_enabled: False
+
+#################### Moonraker Configuration ####################
+
+[update_manager printcfg]
+type = git_repo
+channel = dev
+primary_branch = master
+path = ~/printcfg
+origin = https://github.com/rootiest/printcfg.git
+is_system_service = True
+install_script = scripts/install.sh
+managed_services = printcfg klipper
+info_tags = 
+	desc=Rootiest printcfg Suite for Klipper
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/necrom/printer_data/comms/klippy.sock
+
+[file_manager]
+enable_object_processing = True
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	*.lan
+	*.local
+	*://localhost
+	*://localhost:*
+	*://my.mainsail.xyz
+	*://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager fluidd-config]
+type = git_repo
+primary_branch = master
+path = ~/fluidd-config
+origin = https://github.com/fluidd-core/fluidd-config.git
+managed_services = klipper
+
+[update_manager Klipper-Adaptive-Meshing-Purging]
+type = git_repo
+channel = dev
+path = ~/Klipper-Adaptive-Meshing-Purging
+origin = https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
+managed_services = klipper
+primary_branch = main
+
+[update_manager fluidd]
+type = web
+channel = stable
+repo = fluidd-core/fluidd
+path = ~/fluidd
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager octoeverywhere]
+type = git_repo
+channel = beta
+path = /home/necrom/octoeverywhere
+origin = https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git
+env = /home/necrom/octoeverywhere-env/bin/python
+requirements = requirements.txt
+install_script = install.sh
+managed_services = 
+	octoeverywhere
+
+[announcements]
+subscriptions = 
+	octoeverywhere
+
+[update_manager klipper-backup]
+type = git_repo
+path = ~/klipper-backup
+origin = https://github.com/Staubgeborener/klipper-backup.git
+managed_services = moonraker
+primary_branch = main
+
+#################################################################
+All Configuration Files:
+/home/necrom/printer_data/config/moonraker.conf
+/home/necrom/printer_data/config/moonraker-printcfg.conf
+/home/necrom/printer_data/config/octoeverywhere-system.cfg
+#################################################################
+Loading Sqlite database provider. Sqlite Version: 3.40.1
+Unsafe Shutdown Count: 52
+
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Apr 28 2025, 14:11:48) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 64bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 1000000070e8fae0
+  hardware_desc: 
+  model: Raspberry Pi 4 Model B Rev 1.5
+  total_memory: 3882436
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 9f
+  manufacturer: Unknown
+  oem_id: 5449
+  product_name: SPCC 
+  product_revision: 0.2
+  serial_number: 16940264
+  manufacturer_date: 5/2019
+  capacity: 59.6 GiB
+  total_bytes: 63987253248
+
+***distribution***
+  name: Debian GNU/Linux 12 (bookworm)
+  id: debian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: 
+  codename: bookworm
+  release_info: {}
+  kernel_version: 6.12.25+rpt-rpi-v8
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+  mobileraker
+  printcfg
+Found libcamera Python module, version: v0.5.0+59-d83ff0a4
+
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['network-online.target', 'sysinit.target', '-.mount', 'system.slice']
+**After=['system.slice', 'network-online.target', 'sysinit.target', 'basic.target', 'systemd-journald.socket', '-.mount']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/necrom/printer_data/systemd/moonraker.env
+**ExecStart=/home/necrom/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/necrom/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=necrom
+
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['system.slice', '-.mount', 'sysinit.target']
+**After=['sysinit.target', '-.mount', 'system.slice', 'systemd-journald.socket', 'basic.target', 'network-online.target']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/necrom/printer_data/systemd/klipper.env
+**ExecStart=/home/necrom/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/necrom/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=necrom
+Git Repo moonraker: No warnings detected
+Git Repo klipper: Warnings detected:
+  Unofficial remote url: https://github.com/Desuuuu/klipper
+  Repo not on offical remote/branch, expected: origin/master, detected: origin/dgus-reloaded
+Git Repo printcfg: No warnings detected
+Git Repo fluidd-config: No warnings detected
+Git Repo Klipper-Adaptive-Meshing-Purging: No warnings detected
+Git Repo crowsnest: No warnings detected
+Git Repo octoeverywhere: No warnings detected
+Git Repo klipper-backup: No warnings detected
+Klipper Version: dgus-reloaded-230526-0-gbaae7f3a
+2025-08-12 07:04:49,160 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.4.76
+2025-08-12 07:04:49,162 [application.py:log_request()] - 101 GET /websocket (192.168.4.76) [_TRUSTED_USER_] 2.64ms
+2025-08-12 07:04:49,162 [websockets.py:open()] - Websocket Opened: ID: 547950097104, Proxied: True, User Agent: Dart/3.6 (dart:io), Host Name: 192.168.4.55
+2025-08-12 07:04:49,560 [websockets.py:_handle_identify()] - Websocket 547950097104 Client Identified - Name: Mobileraker-android, Version: 2.9.0-641, Type: mobile
+2025-08-12 07:07:15,678 [websockets.py:on_close()] - Websocket Closed: ID: 547950097104 Close Code: None, Close Reason: None, Pong Time Elapsed: 6.50
+2025-08-12 08:08:06,952 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.4.76
+2025-08-12 08:29:59,755 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2025-08-12 08:29:59,756 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.21ms
+2025-08-12 08:29:59,757 [websockets.py:open()] - Websocket Opened: ID: 547949736656, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-08-12 08:30:09,687 [websockets.py:_handle_identify()] - Websocket 547949736656 Client Identified - Name: Mobileraker-android, Version: 2.9.0-641, Type: mobile
+2025-08-12 08:31:19,586 [websockets.py:on_close()] - Websocket Closed: ID: 547949736656 Close Code: 1000, Close Reason: None, Pong Time Elapsed: 9.83
+2025-08-12 08:31:54,510 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.07ms
+2025-08-12 08:31:54,511 [websockets.py:open()] - Websocket Opened: ID: 547948898832, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-08-12 08:31:54,584 [websockets.py:_handle_identify()] - Websocket 547948898832 Client Identified - Name: Mobileraker-android, Version: 2.9.0-641, Type: mobile
+2025-08-12 08:32:00,842 [websockets.py:on_close()] - Websocket Closed: ID: 547948898832 Close Code: 1000, Close Reason: None, Pong Time Elapsed: 6.33
+2025-08-12 09:33:06,966 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 127.0.0.1
+2025-08-12 09:58:45,209 [websockets.py:on_close()] - Websocket Closed: ID: 547950165904 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 9.41
+2025-08-12 09:58:45,210 [websockets.py:on_close()] - Websocket Closed: ID: 547949970256 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 9.14
+2025-08-12 09:58:45,290 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.4.90
+2025-08-12 09:58:45,292 [application.py:log_request()] - 101 GET /websocket (192.168.4.90) [_TRUSTED_USER_] 2.99ms
+2025-08-12 09:58:45,292 [websockets.py:open()] - Websocket Opened: ID: 547950023440, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36 Edg/107.0.1418.52, Host Name: 192.168.4.55
+2025-08-12 09:58:45,300 [websockets.py:_handle_identify()] - Websocket 547950023440 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-08-12 09:58:45,510 [application.py:log_request()] - 101 GET /websocket?token=7OCQOLWTURTAQ7W4GPQRDN2WMU65EMQX (192.168.4.90) [_TRUSTED_USER_] 2.31ms
+2025-08-12 09:58:45,511 [websockets.py:open()] - Websocket Opened: ID: 547950126224, Proxied: True, User Agent: BBL-Slicer/v01.10.01.50 (dark) Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36 Edg/107.0.1418.52, Host Name: 192.168.4.55
+2025-08-12 09:58:45,518 [websockets.py:_handle_identify()] - Websocket 547950126224 Client Identified - Name: fluidd, Version: 1.34.2-048127f, Type: web
+2025-08-12 09:58:45,519 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-08-12 10:16:37,547 [application.py:log_request()] - 101 GET /websocket (192.168.4.90) [_TRUSTED_USER_] 2.30ms
+2025-08-12 10:16:37,547 [websockets.py:open()] - Websocket Opened: ID: 547948894416, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36, Host Name: 192.168.4.55
+2025-08-12 10:16:37,814 [websockets.py:_handle_identify()] - Websocket 547948894416 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-08-12 10:16:38,145 [application.py:log_request()] - 101 GET /websocket?token=4AI7XRA4B2Z7YV4HNTSKGVG3B2QZOU53 (192.168.4.90) [_TRUSTED_USER_] 1.66ms
+2025-08-12 10:16:38,145 [websockets.py:open()] - Websocket Opened: ID: 547951074832, Proxied: False, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36, Host Name: 192.168.4.55
+2025-08-12 10:16:38,152 [websockets.py:_handle_identify()] - Websocket 547951074832 Client Identified - Name: fluidd, Version: 1.34.2-048127f, Type: web
+2025-08-12 10:16:38,153 [file_manager.py:get_file_list()] - Updating File List <config>...
+2025-08-12 10:39:34,976 [klippy_connection.py:_process_status_update()] - Klippy has shutdown
+2025-08-12 10:39:34,987 [websockets.py:on_close()] - Websocket Closed: ID: 547948950736 Close Code: 1000, Close Reason: None, Pong Time Elapsed: 7.84
+2025-08-12 10:39:34,992 [proc_stats.py:_handle_shutdown()] - 
+Moonraker System Usage Statistics:
+System Time: 1755009545.407420, Usage: 2.28%, Memory: 65668 kB
+System Time: 1755009546.408153, Usage: 2.34%, Memory: 65668 kB
+System Time: 1755009547.409812, Usage: 2.31%, Memory: 65668 kB
+System Time: 1755009548.410499, Usage: 2.48%, Memory: 65668 kB
+System Time: 1755009549.411540, Usage: 2.03%, Memory: 65668 kB
+System Time: 1755009550.412545, Usage: 1.96%, Memory: 65668 kB
+System Time: 1755009551.413517, Usage: 2.02%, Memory: 65668 kB
+System Time: 1755009552.415152, Usage: 2.53%, Memory: 65668 kB
+System Time: 1755009553.416678, Usage: 2.07%, Memory: 65668 kB
+System Time: 1755009554.417660, Usage: 3.12%, Memory: 65668 kB
+System Time: 1755009555.417701, Usage: 2.4%, Memory: 65668 kB
+System Time: 1755009556.418908, Usage: 2.24%, Memory: 65668 kB
+System Time: 1755009557.419874, Usage: 2.22%, Memory: 65668 kB
+System Time: 1755009558.422722, Usage: 2.34%, Memory: 65668 kB
+System Time: 1755009559.423358, Usage: 2.32%, Memory: 65668 kB
+System Time: 1755009560.425112, Usage: 2.04%, Memory: 65668 kB
+System Time: 1755009561.426000, Usage: 2.35%, Memory: 65668 kB
+System Time: 1755009562.426649, Usage: 2.93%, Memory: 65668 kB
+System Time: 1755009563.426633, Usage: 2.28%, Memory: 65668 kB
+System Time: 1755009564.428554, Usage: 2.08%, Memory: 65668 kB
+System Time: 1755009565.428369, Usage: 2.62%, Memory: 65668 kB
+System Time: 1755009566.430702, Usage: 2.3%, Memory: 65668 kB
+System Time: 1755009567.432615, Usage: 2.25%, Memory: 65668 kB
+System Time: 1755009568.433020, Usage: 2.79%, Memory: 65668 kB
+System Time: 1755009569.432867, Usage: 3.15%, Memory: 65668 kB
+System Time: 1755009570.435063, Usage: 1.98%, Memory: 65668 kB
+System Time: 1755009571.436196, Usage: 2.13%, Memory: 65668 kB
+System Time: 1755009572.438416, Usage: 2.67%, Memory: 65668 kB
+System Time: 1755009573.438673, Usage: 2.23%, Memory: 65668 kB
+System Time: 1755009574.440851, Usage: 2.2%, Memory: 65668 kB
+CPU Temperature: 34.076
+2025-08-12 10:39:34,994 [proc_stats.py:_handle_shutdown()] - Throttled Flags: 
+2025-08-12 10:39:36,995 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2025-08-12 10:39:36,996 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.25ms
+2025-08-12 10:39:36,996 [websockets.py:open()] - Websocket Opened: ID: 547948952400, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-08-12 10:39:37,000 [websockets.py:_handle_identify()] - Websocket 547948952400 Client Identified - Name: OctoEverywhere, Version: 4.3.1, Type: agent
+2025-08-12 10:52:02,951 [application.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 2.03ms
+2025-08-12 10:52:02,951 [websockets.py:open()] - Websocket Opened: ID: 547950517776, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-08-12 10:52:03,006 [websockets.py:_handle_identify()] - Websocket 547950517776 Client Identified - Name: OctoEverywhere-BrowserAgent, Version: 1.0.0, Type: web
+2025-08-12 10:52:03,120 [application.py:log_request()] - 101 GET /websocket?token=LSIEMHUFQAAYRBBKCLJ7SHUWJAEFQNQX (127.0.0.1) [_TRUSTED_USER_] 1.94ms
+2025-08-12 10:52:03,120 [websockets.py:open()] - Websocket Opened: ID: 547951665424, Proxied: False, User Agent: , Host Name: 0.0.0.0
+2025-08-12 10:52:03,174 [websockets.py:_handle_identify()] - Websocket 547951665424 Client Identified - Name: fluidd, Version: 1.34.2-048127f, Type: web
+2025-08-12 10:52:03,179 [file_manager.py:get_file_list()] - Updating File List <config>...
